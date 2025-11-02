@@ -1,6 +1,4 @@
-# simple_filter.py
-# A simplified, single-process language filter.
-# This script is designed for maximum stability and debuggability.
+
 
 import sounddevice as sd
 import numpy as np
@@ -11,7 +9,7 @@ from faster_whisper import WhisperModel
 logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 TARGET_LANGUAGE = "en"
 SAMPLE_RATE = 16000
-BLOCK_DURATION_MS = 700  # Use a larger block size to give the model enough context
+BLOCK_DURATION_MS = 700  
 BLOCK_SAMPLES = int(SAMPLE_RATE * BLOCK_DURATION_MS / 1000)
 CONFIDENCE_THRESHOLD = 0.5
 
@@ -30,12 +28,11 @@ def audio_callback(indata, outdata, frames, time, status):
         logging.warning(f"Audio stream status: {status}")
 
     try:
-        # The model expects a 1D array of float32 samples.
-        audio_mono = indata.flatten().astype(np.float32)
+        audio_mono = indata.flatten().astype(np.float32) #1D array of float 32 samples is required by the model.
 
         # --- Language Detection ---
         # We run the model directly here.
-        # This will block, causing latency, but is very reliable for debugging.
+        
         print("-> Analyzing audio chunk...")
         _, info = model.transcribe(audio_mono, language=None, beam_size=1)
         
@@ -68,7 +65,7 @@ def main():
     
     try:
         print("Loading faster-whisper model (this may take a moment)...")
-        # Use the 'tiny' model for faster performance.
+        # Using the 'tiny' model for faster performance.
         model = WhisperModel("tiny", device="cpu", compute_type="int8")
         print("Model loaded successfully.")
     except Exception as e:
@@ -76,10 +73,10 @@ def main():
         return
 
     print("\nStarting audio stream...")
-    print(f"🎯 Target Language: {TARGET_LANGUAGE.upper()}")
-    print("🎤 Speak into your microphone.")
-    print("🎧 Only the target language will be played back.")
-    print("\n🔴 Press Ctrl+C to stop.")
+    print(f" Target Language: {TARGET_LANGUAGE.upper()}")
+    print(" Speak into your microphone.")
+    print(" Only the target language will be played back.")
+    print("\n Press Ctrl+C to stop.")
     print("="*50 + "\n")
 
     try:
