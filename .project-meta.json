@@ -1,8 +1,8 @@
 {
   "project": "real-time-language-based-selective-audio-denoising",
   "version": "0.1.0",
-  "last_updated": "2025-11-11",
-  "build": "111730",
+  "last_updated": "2025-11-12",
+  "build": "121000",
   "status": "development",
-  "iteration": "11-1730"
+  "iteration": "12-1000"
 }
